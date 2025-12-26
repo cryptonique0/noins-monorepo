@@ -1,0 +1,82 @@
+version: 2
+updates:
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+  # Root package
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    versioning-strategy: increase
+
+  # nouns-api
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-api"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-api"
+
+  # nouns-assets
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-assets"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-assets"
+
+  # nouns-bots
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-bots"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-bots"
+
+  # nouns-contracts
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-contracts"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-contracts"
+
+  # nouns-sdk
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-sdk"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-sdk"
+
+  # nouns-subgraph
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-subgraph"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-subgraph"
+
+  # nouns-webapp
+  - package-ecosystem: "npm"
+    directory: "/packages/nouns-webapp"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "nouns-webapp"

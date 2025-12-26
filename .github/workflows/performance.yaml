@@ -1,0 +1,78 @@
+name: Performance Benchmarks
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - '**'
+
+env:
+  NODE_OPTIONS: --max_old_space_size=5120
+
+jobs:
+  benchmark-contracts:
+    name: Contract Gas Benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js 16.x
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16.x
+          cache: 'yarn'
+      - name: Install Yarn
+        run: npm install -g yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Build packages
+        run: yarn build
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+      - name: Run gas benchmarks
+        run: |
+          cd packages/nouns-contracts
+          forge test --gas-report | tee gas-report.txt
+      - name: Upload gas report
+        uses: actions/upload-artifact@v3
+        with:
+          name: gas-report
+          path: packages/nouns-contracts/gas-report.txt
+      - name: Uninstall Yarn
+        if: always()
+        run: npm uninstall -g yarn
+
+  benchmark-webapp:
+    name: WebApp Performance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js 16.x
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16.x
+          cache: 'yarn'
+      - name: Install Yarn
+        run: npm install -g yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Build webapp
+        run: |
+          cd packages/nouns-webapp
+          yarn build
+      - name: Analyze bundle size
+        run: |
+          cd packages/nouns-webapp
+          du -sh build/static/js/*.js | tee bundle-size.txt
+      - name: Upload bundle analysis
+        uses: actions/upload-artifact@v3
+        with:
+          name: bundle-size-report
+          path: packages/nouns-webapp/bundle-size.txt
+      - name: Uninstall Yarn
+        if: always()
+        run: npm uninstall -g yarn
